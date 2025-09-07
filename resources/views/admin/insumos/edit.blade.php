@@ -1,0 +1,64 @@
+@extends('layouts.app')
+@section('title', 'Editar Insumo - SIMULARE')
+@section('content')
+<section class="section"><div class="container">
+  <div class="section-header" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+    <h2 class="section-title"><i class="fas fa-box"></i> Editar Insumo</h2>
+    <a href="{{ route('admin.insumos.show', $insumo) }}" class="btn btn-secondary"><i class="fas fa-eye"></i> Ver</a>
+  </div>
+
+  <form method="POST" action="{{ route('admin.insumos.update', $insumo) }}" class="feature-card" style="display:grid; gap: var(--spacing-4);">
+    @csrf @method('PUT')
+    <div>
+      <label class="label">Nome</label>
+      <input class="input" name="nome" value="{{ old('nome', $insumo->nome) }}" required>
+      @error('nome')<div class="error">{{ $message }}</div>@enderror
+    </div>
+    <div>
+      <label class="label">Descrição</label>
+      <textarea class="input" name="descricao" rows="3">{{ old('descricao', $insumo->descricao) }}</textarea>
+      @error('descricao')<div class="error">{{ $message }}</div>@enderror
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-4);">
+      <div>
+        <label class="label">Cenário</label>
+        <select class="input" name="cenario_id" required>
+          @foreach($cenarios as $c)
+            <option value="{{ $c->id }}" @selected(old('cenario_id', $insumo->cenario_id)==$c->id)>{{ $c->nome }}</option>
+          @endforeach
+        </select>
+        @error('cenario_id')<div class="error">{{ $message }}</div>@enderror
+      </div>
+      <div>
+        <label class="label">Fornecedor</label>
+        <select class="input" name="fornecedor_id">
+          <option value="">— selecione —</option>
+          @foreach($fornecedores as $f)
+            <option value="{{ $f->id }}" @selected(old('fornecedor_id', $insumo->fornecedor_id)==$f->id)>{{ $f->nome }}</option>
+          @endforeach
+        </select>
+        @error('fornecedor_id')<div class="error">{{ $message }}</div>@enderror
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-4);">
+      <div>
+        <label class="label">Unidade</label>
+        <input class="input" name="unidade" value="{{ old('unidade', $insumo->unidade) }}">
+        @error('unidade')<div class="error">{{ $message }}</div>@enderror
+      </div>
+      <div>
+        <label class="label">Custo Unitário</label>
+        <input class="input" type="number" step="0.01" name="custo_unitario" value="{{ old('custo_unitario', $insumo->custo_unitario) }}">
+        @error('custo_unitario')<div class="error">{{ $message }}</div>@enderror
+      </div>
+    </div>
+
+    <div>
+      <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Salvar</button>
+      <a class="btn btn-secondary" href="{{ route('admin.insumos.index') }}">Voltar</a>
+    </div>
+  </form>
+</div></section>
+@endsection
